@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDY ARCHITECT | SILENT STUDIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Prompt:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+    <script>
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Prompt', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --a4-width: 210mm;
+            --a4-height: 297mm;
+            --bg-deep: #0f1115;
+            --accent: #3b82f6;
+            --paper-shadow: 0 40px 100px -20px rgba(0,0,0,0.5), 0 0 1px rgba(255,255,255,0.05);
+        }
+        
+        * {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            box-sizing: border-box;
+            cursor: default;
+        }
+
+        body { 
+            font-family: 'Inter', 'Prompt', sans-serif; 
+            background: var(--bg-deep);
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+        }
+
+        button, input, [contenteditable] {
+            cursor: pointer;
+        }
+
+        .a4-container {
+            width: var(--a4-width);
+            height: var(--a4-height);
+            min-width: var(--a4-width);
+            min-height: var(--a4-height);
+            background: #ffffff;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+            color: #000;
+            box-shadow: var(--paper-shadow);
+            transform: translateZ(0);
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .name-display {
+            font-size: 56px;
+            font-weight: 200;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            line-height: 1.1;
+            color: #000;
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 0;
+            margin: 0;
+            transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .name-display:focus {
+            color: var(--accent);
+        }
+
+        /* Smoothing Patterns */
+        .pattern-dot-grid {
+            background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .pattern-graph-paper {
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .pattern-blueprint {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .pattern-topo {
+            background-image: url("https://www.transparenttextures.com/patterns/topography.png");
+            opacity: 0.4;
+        }
+        .pattern-grid-large {
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .pattern-isometric {
+            background-image: 
+                linear-gradient(30deg, rgba(0,0,0,0.02) 12%, transparent 12.5%, transparent 87%, rgba(0,0,0,0.02) 87.5%, rgba(0,0,0,0.02)),
+                linear-gradient(150deg, rgba(0,0,0,0.02) 12%, transparent 12.5%, transparent 87%, rgba(0,0,0,0.02) 87.5%, rgba(0,0,0,0.02)),
+                linear-gradient(30deg, rgba(0,0,0,0.02) 12%, transparent 12.5%, transparent 87%, rgba(0,0,0,0.02) 87.5%, rgba(0,0,0,0.02)),
+                linear-gradient(150deg, rgba(0,0,0,0.02) 12%, transparent 12.5%, transparent 87%, rgba(0,0,0,0.02) 87.5%, rgba(0,0,0,0.02)),
+                linear-gradient(60deg, rgba(0,0,0,0.03) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.03) 75%, rgba(0,0,0,0.03)),
+                linear-gradient(60deg, rgba(0,0,0,0.03) 25%, transparent 25.5%, transparent 75%, rgba(0,0,0,0.03) 75%, rgba(0,0,0,0.03));
+            background-size: 40px 70px;
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 3px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.05); }
+        .custom-scroll:hover::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .a4-container { box-shadow: none !important; margin: 0 !important; border: none !important; border-radius: 0 !important; }
+        }
+
+        /* Utility for smooth transitions */
+        .transition-studio {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
