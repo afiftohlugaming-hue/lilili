@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Subject, DayRecord } from './types';
 import { DEFAULT_SUBJECTS, createEmptyDay } from './constants';
-import DashboardView from './components/DashboardView';
+import MainDashboard from './components/MainDashboard';
 import { Download, Loader, Command, Share2, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
 import html2canvas from 'html2canvas';
 
@@ -223,7 +223,7 @@ const App: React.FC = () => {
       </header>
 
       <main className="pt-16">
-        <DashboardView 
+        <MainDashboard 
           ref={dashboardRef} 
           record={currentRecord} 
           subjects={subjects} 
